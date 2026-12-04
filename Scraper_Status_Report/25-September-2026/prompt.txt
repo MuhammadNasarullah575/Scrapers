@@ -1,0 +1,23 @@
+Yeh sample scrapper hai (Reference_Scrapper.py), isko as a reference laity howy tum ny scrapper bnana hai:
+
+1) Main Engine (scrape_headlines): Har scraper ke paas standard `scrape_headlines(self) -> List[Dict[str, Any]]` engine must hona chahiye jo:
+   - Technique 1: Financial & Google News RSS Feeds (`self.scrape_rss()`)
+   - Technique 2: Official Website HTML (`self.scrape_html()`)
+   - Technique 3: Playwright Headless Browser fallback (`self.scrape_playwright()`)
+   - Deduplication by URL & normalized title.
+   - 1-month date priority filter with smart fallback to minimum 10 articles.
+   - Enforce exact 8 schema fields: ['url', 'title', 'summary', 'image_url', 'date', 'source', 'language', 'scraped_at']
+2) Zero SEC CIK Requirement: Scraper mein kisi SEC EDGAR API ya CIK lookup ki zaroorat nahi hai.
+3) Proper Headline & Content Extraction: Selectors genuine news/press release headlines aur summary/content ko target karain. Navigation links ("Skip to main", "Cookies", "Privacy", "Contact", "Terms") ko filter out karo. Minimum title length >= 18 chars.
+4) Skip/Null PDF: Jahan par PDF link (.pdf) ho usay foran null/skip kar daina taake time zaya na ho.
+5) Terminal Print Only: Terminal mein clean print output do ([idx] Headline: Title, URL, Summary, Image URL, Date, Source, Language, Scraped At). CSV file mein save karny ki zaroorat nahi hai.
+6) 100% Work with Zero Errors: Scraper bina kisi error ya crash ke chale.
+7) Fast Playwright Stealth (Fallback): Agar page heavy JavaScript dynamic ho toh Playwright Stealth use karo:
+   - Syntax: from playwright_stealth import Stealth -> Stealth().apply_stealth_sync(page)
+   - Timeout: wait_until="domcontentloaded" use karo (kabhi bhi "networkidle" use na karo kyun k wo hang karta hai).
+8) Windows Safe UTF-8: Windows console par charmap/cp1252 crash se bachne ke liye sys.stdout.reconfigure(encoding="utf-8", errors="replace") lazmi shamil karo.
+9) Minimum 10 Scraped Results: Exactly 10 genuine, unique headlines lazmi show honi chahiye.
+10) Multi-Link Support: Jab ek se zyada links pass hon (target_urls), toh sabhi links ko process karo.
+11) Summary kam az kam 250 words ki honi chahiye
+
+Following Website link / details hain:

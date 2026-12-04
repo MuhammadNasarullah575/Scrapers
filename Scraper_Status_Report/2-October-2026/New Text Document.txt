@@ -1,0 +1,5 @@
+=AND($A1<>"", OR(COUNTIF(INDIRECT("empty_status_scrapers_excluding_fixed_42!A:A"), "=" & $A1)>0, COUNTIF(INDIRECT("scraper_status_report!A:A"), "=" & $A1)>0, COUNTIF(INDIRECT("new_scrapers!A:A"), "=" & $A1)>0, COUNTIF(INDIRECT("new_scrapers_empty!A:A"), "=" & $A1)>0, COUNTIF(INDIRECT("empty_scrapers_new!A:A"), "=" & $A1)>0))
+
+
+Is mein following sheet bi add karni
+"last_empty_scrapers"

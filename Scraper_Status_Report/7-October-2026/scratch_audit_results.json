@@ -1,0 +1,298 @@
+[
+  [
+    "SQFTP_scraper.py",
+    {
+      "status": "OK",
+      "count": 1,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SPRO_scraper.py",
+    {
+      "status": "OK",
+      "count": 1,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SRAMF_scraper.py",
+    {
+      "status": "OK",
+      "count": 10,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SPRU_scraper.py",
+    {
+      "status": "OK",
+      "count": 8,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SRBIF_scraper.py",
+    {
+      "status": "OK",
+      "count": 1,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SQM_scraper.py",
+    {
+      "status": "OK",
+      "count": 5,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SPRY_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "SPKKY_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "SRFM_scraper.py",
+    {
+      "status": "OK",
+      "count": 5,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SRRLF_scraper.py",
+    {
+      "status": "OK",
+      "count": 4,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SSD_scraper.py",
+    {
+      "status": "OK",
+      "count": 5,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SRRCF_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "SSAAY_scraper.py",
+    {
+      "status": "OK",
+      "count": 4,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SSEZY_scraper.py",
+    {
+      "status": "OK",
+      "count": 20,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STK_scraper.py",
+    {
+      "status": "OK",
+      "count": 5,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STCGF_scraper.py",
+    {
+      "status": "OK",
+      "count": 65,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STLE_scraper.py",
+    {
+      "status": "OK",
+      "count": 8,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SSB_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "STLNF_scraper.py",
+    {
+      "status": "OK",
+      "count": 18,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STN_scraper.py",
+    {
+      "status": "OK",
+      "count": 20,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STM_scraper.py",
+    {
+      "status": "OK",
+      "count": 8,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STRD_scraper.py",
+    {
+      "status": "OK",
+      "count": 20,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STME_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "STOSF_scraper.py",
+    {
+      "status": "OK",
+      "count": 30,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STWD_scraper.py",
+    {
+      "status": "NO_CLASS",
+      "error": "No CompanyNewsScraper class"
+    }
+  ],
+  [
+    "STOHF_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "SUGP_scraper.py",
+    {
+      "status": "NO_CLASS",
+      "error": "No CompanyNewsScraper class"
+    }
+  ],
+  [
+    "SUBCY_scraper.py",
+    {
+      "status": "OK",
+      "count": 8,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "STRK_scraper.py",
+    {
+      "status": "NO_CLASS",
+      "error": "No CompanyNewsScraper class"
+    }
+  ],
+  [
+    "STRF_scraper.py",
+    {
+      "status": "NO_CLASS",
+      "error": "No CompanyNewsScraper class"
+    }
+  ],
+  [
+    "STSBF_scraper.py",
+    {
+      "status": "NO_CLASS",
+      "error": "No CompanyNewsScraper class"
+    }
+  ],
+  [
+    "SUIG_scraper.py",
+    {
+      "status": "OK",
+      "count": 13,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SUJA_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "SUPN_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ],
+  [
+    "SUPV_scraper.py",
+    {
+      "status": "OK",
+      "count": 195,
+      "missing_fields": [],
+      "under_250_count": 0
+    }
+  ],
+  [
+    "SULZF_scraper.py",
+    {
+      "status": "TIMEOUT",
+      "error": "Execution timed out after 25s"
+    }
+  ]
+]

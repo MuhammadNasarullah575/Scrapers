@@ -1,0 +1,746 @@
+[
+  {
+    "ticker": "UUUFF",
+    "file": "UUUFF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 12.81,
+    "error": ""
+  },
+  {
+    "ticker": "UWHR",
+    "file": "UWHR_scraper.py",
+    "status": "SUCCESS",
+    "count": 5,
+    "duration_seconds": 41.74,
+    "error": ""
+  },
+  {
+    "ticker": "VACI",
+    "file": "VACI_scraper.py",
+    "status": "TIMEOUT",
+    "count": 0,
+    "duration_seconds": 150.11,
+    "error": "Exceeded 150s timeout"
+  },
+  {
+    "ticker": "VALU",
+    "file": "VALU_scraper.py",
+    "status": "SUCCESS",
+    "count": 119,
+    "duration_seconds": 30.81,
+    "error": ""
+  },
+  {
+    "ticker": "VATE",
+    "file": "VATE_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 32.68,
+    "error": ""
+  },
+  {
+    "ticker": "VCGMF",
+    "file": "VCGMF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 13.2,
+    "error": ""
+  },
+  {
+    "ticker": "VCIGF",
+    "file": "VCIGF_scraper.py",
+    "status": "SUCCESS",
+    "count": 7,
+    "duration_seconds": 14.36,
+    "error": ""
+  },
+  {
+    "ticker": "VCNX",
+    "file": "VCNX_scraper.py",
+    "status": "SUCCESS",
+    "count": 35,
+    "duration_seconds": 19.97,
+    "error": ""
+  },
+  {
+    "ticker": "VCUFF",
+    "file": "VCUFF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 13.26,
+    "error": ""
+  },
+  {
+    "ticker": "VCX",
+    "file": "VCX_scraper.py",
+    "status": "SUCCESS",
+    "count": 2,
+    "duration_seconds": 12.55,
+    "error": ""
+  },
+  {
+    "ticker": "VERTF",
+    "file": "VERTF_scraper.py",
+    "status": "SUCCESS",
+    "count": 4,
+    "duration_seconds": 23.61,
+    "error": ""
+  },
+  {
+    "ticker": "VFORF",
+    "file": "VFORF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 14.24,
+    "error": ""
+  },
+  {
+    "ticker": "VINP",
+    "file": "VINP_scraper.py",
+    "status": "SUCCESS",
+    "count": 3,
+    "duration_seconds": 16.82,
+    "error": ""
+  },
+  {
+    "ticker": "VIOT",
+    "file": "VIOT_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 37.1,
+    "error": ""
+  },
+  {
+    "ticker": "VISM",
+    "file": "VISM_scraper.py",
+    "status": "SUCCESS",
+    "count": 1,
+    "duration_seconds": 11.93,
+    "error": ""
+  },
+  {
+    "ticker": "VIST",
+    "file": "VIST_scraper.py",
+    "status": "SUCCESS",
+    "count": 1,
+    "duration_seconds": 17.85,
+    "error": ""
+  },
+  {
+    "ticker": "VIVHY",
+    "file": "VIVHY_scraper.py",
+    "status": "SUCCESS",
+    "count": 15,
+    "duration_seconds": 4.97,
+    "error": ""
+  },
+  {
+    "ticker": "VLNT",
+    "file": "VLNT_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 8.73,
+    "error": ""
+  },
+  {
+    "ticker": "VLTLF",
+    "file": "VLTLF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 12.7,
+    "error": ""
+  },
+  {
+    "ticker": "VMRK",
+    "file": "VMRK_scraper.py",
+    "status": "SUCCESS",
+    "count": 17,
+    "duration_seconds": 16.72,
+    "error": ""
+  },
+  {
+    "ticker": "VNDA",
+    "file": "VNDA_scraper.py",
+    "status": "SUCCESS",
+    "count": 7,
+    "duration_seconds": 21.78,
+    "error": ""
+  },
+  {
+    "ticker": "VNOM",
+    "file": "VNOM_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 36.6,
+    "error": ""
+  },
+  {
+    "ticker": "VNRFY",
+    "file": "VNRFY_scraper.py",
+    "status": "SUCCESS",
+    "count": 1,
+    "duration_seconds": 5.27,
+    "error": ""
+  },
+  {
+    "ticker": "VNTG",
+    "file": "VNTG_scraper.py",
+    "status": "SUCCESS",
+    "count": 4,
+    "duration_seconds": 3.87,
+    "error": ""
+  },
+  {
+    "ticker": "VNWTF",
+    "file": "VNWTF_scraper.py",
+    "status": "SUCCESS",
+    "count": 10,
+    "duration_seconds": 9.52,
+    "error": ""
+  },
+  {
+    "ticker": "VOC",
+    "file": "VOC_scraper.py",
+    "status": "SUCCESS",
+    "count": 18,
+    "duration_seconds": 71.35,
+    "error": ""
+  },
+  {
+    "ticker": "VOLAF",
+    "file": "VOLAF_scraper.py",
+    "status": "SUCCESS",
+    "count": 5,
+    "duration_seconds": 5.26,
+    "error": ""
+  },
+  {
+    "ticker": "VOLMF",
+    "file": "VOLMF_scraper.py",
+    "status": "SUCCESS",
+    "count": 1,
+    "duration_seconds": 3.03,
+    "error": ""
+  },
+  {
+    "ticker": "VOPKY",
+    "file": "VOPKY_scraper.py",
+    "status": "SUCCESS",
+    "count": 12,
+    "duration_seconds": 6.12,
+    "error": ""
+  },
+  {
+    "ticker": "VOXR",
+    "file": "VOXR_scraper.py",
+    "status": "SUCCESS",
+    "count": 18,
+    "duration_seconds": 21.0,
+    "error": ""
+  },
+  {
+    "ticker": "VOYA",
+    "file": "VOYA_scraper.py",
+    "status": "SUCCESS",
+    "count": 59,
+    "duration_seconds": 46.8,
+    "error": ""
+  },
+  {
+    "ticker": "VPER",
+    "file": "VPER_scraper.py",
+    "status": "TIMEOUT",
+    "count": 0,
+    "duration_seconds": 150.04,
+    "error": "Exceeded 150s timeout"
+  },
+  {
+    "ticker": "VPLM",
+    "file": "VPLM_scraper.py",
+    "status": "TIMEOUT",
+    "count": 0,
+    "duration_seconds": 150.02,
+    "error": "Exceeded 150s timeout"
+  },
+  {
+    "ticker": "VREX",
+    "file": "VREX_scraper.py",
+    "status": "SUCCESS",
+    "count": 4,
+    "duration_seconds": 4.57,
+    "error": ""
+  },
+  {
+    "ticker": "VRME",
+    "file": "VRME_scraper.py",
+    "status": "SUCCESS",
+    "count": 2,
+    "duration_seconds": 4.31,
+    "error": ""
+  },
+  {
+    "ticker": "VRNS",
+    "file": "VRNS_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 10.35,
+    "error": ""
+  },
+  {
+    "ticker": "VRRCF",
+    "file": "VRRCF_scraper.py",
+    "status": "TIMEOUT",
+    "count": 0,
+    "duration_seconds": 150.02,
+    "error": "Exceeded 150s timeout"
+  },
+  {
+    "ticker": "VRSEF",
+    "file": "VRSEF_scraper.py",
+    "status": "SUCCESS",
+    "count": 11,
+    "duration_seconds": 13.33,
+    "error": ""
+  },
+  {
+    "ticker": "VRSK",
+    "file": "VRSK_scraper.py",
+    "status": "SUCCESS",
+    "count": 76,
+    "duration_seconds": 84.64,
+    "error": ""
+  },
+  {
+    "ticker": "VS",
+    "file": "VS_scraper.py",
+    "status": "SUCCESS",
+    "count": 2,
+    "duration_seconds": 2.0,
+    "error": ""
+  },
+  {
+    "ticker": "VSEC",
+    "file": "VSEC_scraper.py",
+    "status": "TIMEOUT",
+    "count": 0,
+    "duration_seconds": 150.09,
+    "error": "Exceeded 150s timeout"
+  },
+  {
+    "ticker": "VSME",
+    "file": "VSME_scraper.py",
+    "status": "SUCCESS",
+    "count": 1,
+    "duration_seconds": 18.79,
+    "error": ""
+  },
+  {
+    "ticker": "VSMR",
+    "file": "VSMR_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 2.92,
+    "error": ""
+  },
+  {
+    "ticker": "VTAGY",
+    "file": "VTAGY_scraper.py",
+    "status": "SUCCESS",
+    "count": 6,
+    "duration_seconds": 16.83,
+    "error": ""
+  },
+  {
+    "ticker": "VTKLY",
+    "file": "VTKLY_scraper.py",
+    "status": "SUCCESS",
+    "count": 12,
+    "duration_seconds": 5.7,
+    "error": ""
+  },
+  {
+    "ticker": "VTLSF",
+    "file": "VTLSF_scraper.py",
+    "status": "SUCCESS",
+    "count": 1,
+    "duration_seconds": 1.57,
+    "error": ""
+  },
+  {
+    "ticker": "VTMX",
+    "file": "VTMX_scraper.py",
+    "status": "SUCCESS",
+    "count": 4,
+    "duration_seconds": 3.45,
+    "error": ""
+  },
+  {
+    "ticker": "VTS",
+    "file": "VTS_scraper.py",
+    "status": "SUCCESS",
+    "count": 10,
+    "duration_seconds": 4.76,
+    "error": ""
+  },
+  {
+    "ticker": "VTYMF",
+    "file": "VTYMF_scraper.py",
+    "status": "SUCCESS",
+    "count": 10,
+    "duration_seconds": 27.51,
+    "error": ""
+  },
+  {
+    "ticker": "VVOS",
+    "file": "VVOS_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 12.97,
+    "error": ""
+  },
+  {
+    "ticker": "VVV",
+    "file": "VVV_scraper.py",
+    "status": "SUCCESS",
+    "count": 40,
+    "duration_seconds": 36.72,
+    "error": ""
+  },
+  {
+    "ticker": "VVX",
+    "file": "VVX_scraper.py",
+    "status": "SUCCESS",
+    "count": 37,
+    "duration_seconds": 39.71,
+    "error": ""
+  },
+  {
+    "ticker": "VWFB",
+    "file": "VWFB_scraper.py",
+    "status": "SUCCESS",
+    "count": 2,
+    "duration_seconds": 3.95,
+    "error": ""
+  },
+  {
+    "ticker": "VXIT",
+    "file": "VXIT_scraper.py",
+    "status": "SUCCESS",
+    "count": 8,
+    "duration_seconds": 10.92,
+    "error": ""
+  },
+  {
+    "ticker": "VYGVQ",
+    "file": "VYGVQ_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 8.37,
+    "error": ""
+  },
+  {
+    "ticker": "VYST",
+    "file": "VYST_scraper.py",
+    "status": "SUCCESS",
+    "count": 2,
+    "duration_seconds": 113.41,
+    "error": ""
+  },
+  {
+    "ticker": "VYX",
+    "file": "VYX_scraper.py",
+    "status": "SUCCESS",
+    "count": 51,
+    "duration_seconds": 64.8,
+    "error": ""
+  },
+  {
+    "ticker": "VYYRF",
+    "file": "VYYRF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 12.83,
+    "error": ""
+  },
+  {
+    "ticker": "VZ",
+    "file": "VZ_scraper.py",
+    "status": "SUCCESS",
+    "count": 7,
+    "duration_seconds": 18.7,
+    "error": ""
+  },
+  {
+    "ticker": "W",
+    "file": "W_scraper.py",
+    "status": "SUCCESS",
+    "count": 28,
+    "duration_seconds": 29.35,
+    "error": ""
+  },
+  {
+    "ticker": "WAFDP",
+    "file": "WAFDP_scraper.py",
+    "status": "SUCCESS",
+    "count": 51,
+    "duration_seconds": 54.02,
+    "error": ""
+  },
+  {
+    "ticker": "WANSF",
+    "file": "WANSF_scraper.py",
+    "status": "SUCCESS",
+    "count": 5,
+    "duration_seconds": 4.16,
+    "error": ""
+  },
+  {
+    "ticker": "WARFY",
+    "file": "WARFY_scraper.py",
+    "status": "SUCCESS",
+    "count": 4,
+    "duration_seconds": 17.27,
+    "error": ""
+  },
+  {
+    "ticker": "WAT",
+    "file": "WAT_scraper.py",
+    "status": "SUCCESS",
+    "count": 33,
+    "duration_seconds": 36.82,
+    "error": ""
+  },
+  {
+    "ticker": "WATT",
+    "file": "WATT_scraper.py",
+    "status": "SUCCESS",
+    "count": 10,
+    "duration_seconds": 12.74,
+    "error": ""
+  },
+  {
+    "ticker": "WBI",
+    "file": "WBI_scraper.py",
+    "status": "SUCCESS",
+    "count": 23,
+    "duration_seconds": 30.64,
+    "error": ""
+  },
+  {
+    "ticker": "WBRBY",
+    "file": "WBRBY_scraper.py",
+    "status": "SUCCESS",
+    "count": 5,
+    "duration_seconds": 4.73,
+    "error": ""
+  },
+  {
+    "ticker": "WBX",
+    "file": "WBX_scraper.py",
+    "status": "SUCCESS",
+    "count": 19,
+    "duration_seconds": 42.18,
+    "error": ""
+  },
+  {
+    "ticker": "WCC",
+    "file": "WCC_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 37.9,
+    "error": ""
+  },
+  {
+    "ticker": "WDCTF",
+    "file": "WDCTF_scraper.py",
+    "status": "SUCCESS",
+    "count": 3,
+    "duration_seconds": 13.55,
+    "error": ""
+  },
+  {
+    "ticker": "WDFN",
+    "file": "WDFN_scraper.py",
+    "status": "SUCCESS",
+    "count": 6,
+    "duration_seconds": 5.02,
+    "error": ""
+  },
+  {
+    "ticker": "WDGRF",
+    "file": "WDGRF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 12.88,
+    "error": ""
+  },
+  {
+    "ticker": "WDLF",
+    "file": "WDLF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 2.94,
+    "error": ""
+  },
+  {
+    "ticker": "WDPSF",
+    "file": "WDPSF_scraper.py",
+    "status": "TIMEOUT",
+    "count": 0,
+    "duration_seconds": 150.17,
+    "error": "Exceeded 150s timeout"
+  },
+  {
+    "ticker": "WEAV",
+    "file": "WEAV_scraper.py",
+    "status": "SUCCESS",
+    "count": 9,
+    "duration_seconds": 26.03,
+    "error": ""
+  },
+  {
+    "ticker": "WEGZY",
+    "file": "WEGZY_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 11.39,
+    "error": ""
+  },
+  {
+    "ticker": "WELL",
+    "file": "WELL_scraper.py",
+    "status": "SUCCESS",
+    "count": 5,
+    "duration_seconds": 28.17,
+    "error": ""
+  },
+  {
+    "ticker": "WELX",
+    "file": "WELX_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 2.91,
+    "error": ""
+  },
+  {
+    "ticker": "WENN",
+    "file": "WENN_scraper.py",
+    "status": "SUCCESS",
+    "count": 3,
+    "duration_seconds": 17.25,
+    "error": ""
+  },
+  {
+    "ticker": "WEYS",
+    "file": "WEYS_scraper.py",
+    "status": "SUCCESS",
+    "count": 68,
+    "duration_seconds": 9.21,
+    "error": ""
+  },
+  {
+    "ticker": "WFF",
+    "file": "WFF_scraper.py",
+    "status": "SUCCESS",
+    "count": 7,
+    "duration_seconds": 3.21,
+    "error": ""
+  },
+  {
+    "ticker": "WHF",
+    "file": "WHF_scraper.py",
+    "status": "SUCCESS",
+    "count": 19,
+    "duration_seconds": 28.8,
+    "error": ""
+  },
+  {
+    "ticker": "WLMTF",
+    "file": "WLMTF_scraper.py",
+    "status": "SUCCESS",
+    "count": 15,
+    "duration_seconds": 25.12,
+    "error": ""
+  },
+  {
+    "ticker": "WTSHF",
+    "file": "WTSHF_scraper.py",
+    "status": "SUCCESS",
+    "count": 2,
+    "duration_seconds": 14.81,
+    "error": ""
+  },
+  {
+    "ticker": "XAGE",
+    "file": "XAGE_scraper.py",
+    "status": "SUCCESS",
+    "count": 6,
+    "duration_seconds": 16.91,
+    "error": ""
+  },
+  {
+    "ticker": "XNGSF",
+    "file": "XNGSF_scraper.py",
+    "status": "SUCCESS",
+    "count": 11,
+    "duration_seconds": 18.96,
+    "error": ""
+  },
+  {
+    "ticker": "YIBO",
+    "file": "YIBO_scraper.py",
+    "status": "SUCCESS",
+    "count": 1,
+    "duration_seconds": 3.59,
+    "error": ""
+  },
+  {
+    "ticker": "YMDLF",
+    "file": "YMDLF_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 5.36,
+    "error": ""
+  },
+  {
+    "ticker": "YSHLF",
+    "file": "YSHLF_scraper.py",
+    "status": "SUCCESS",
+    "count": 5,
+    "duration_seconds": 8.82,
+    "error": ""
+  },
+  {
+    "ticker": "YSXT",
+    "file": "YSXT_scraper.py",
+    "status": "SUCCESS",
+    "count": 4,
+    "duration_seconds": 16.03,
+    "error": ""
+  },
+  {
+    "ticker": "ZDGE",
+    "file": "ZDGE_scraper.py",
+    "status": "SUCCESS",
+    "count": 6,
+    "duration_seconds": 18.42,
+    "error": ""
+  },
+  {
+    "ticker": "ZSPC",
+    "file": "ZSPC_scraper.py",
+    "status": "SUCCESS",
+    "count": 222,
+    "duration_seconds": 84.95,
+    "error": ""
+  },
+  {
+    "ticker": "ZVTK",
+    "file": "ZVTK_scraper.py",
+    "status": "SUCCESS",
+    "count": 0,
+    "duration_seconds": 6.31,
+    "error": ""
+  }
+]

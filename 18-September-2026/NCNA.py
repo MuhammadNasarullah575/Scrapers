@@ -1,0 +1,432 @@
+# NCNA.py - NuCana plc (Ticker: NCNA) News Scraper
+
+import re
+import sys
+import logging
+from datetime import datetime, timezone, timedelta
+from typing import List, Dict, Any, Optional
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+from dateutil import parser as date_parser
+
+try:
+    import feedparser
+except ImportError:
+    feedparser = None
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
+
+# Ensure UTF-8 output on Windows console
+if sys.platform == "win32":
+    try:
+        if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:%(name)s:%(message)s")
+logger = logging.getLogger(__name__)
+
+
+class NCNAScraper:
+    SITE_NAME = "NuCana plc"
+    TICKER = "NCNA"
+
+    BASE_URL = "https://www.nucana.com"
+    NEWS_URL = "https://www.nucana.com/news.html"
+    DEFAULT_IMAGE = ""
+
+    RSS_URLS = [
+        "https://news.google.com/rss/search?q=%22NuCana%22&hl=en-US&gl=US&ceid=US:en",
+        "https://feeds.finance.yahoo.com/rss/2.0/headline?s=NCNA",
+    ]
+
+    def __init__(self, hours_limit: int = 720, max_articles: int = 50):
+        # 720 hours = 30 days default window
+        self.hours_limit = hours_limit
+        self.max_articles = max_articles
+        self.headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/140.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        self.session = requests.Session()
+        self.session.headers.update(self.headers)
+
+    def clean_image_url(self, url: Optional[str]) -> str:
+        if not url or not isinstance(url, str):
+            return ""
+        u = url.strip()
+        if not u.startswith("http"):
+            return ""
+        u_lower = u.lower().split("?")[0].split("#")[0]
+        if u_lower.endswith(".ico") or "favicon" in u_lower:
+            return ""
+        return u
+
+    def clean_text(self, text: Optional[str]) -> str:
+        if not text:
+            return ""
+        text = str(text)
+        if "<" in text and ">" in text:
+            try:
+                text = BeautifulSoup(text, "html.parser").get_text(separator=" ", strip=True)
+            except Exception:
+                text = re.sub(r"<[^>]+>", " ", text)
+        text = text.replace("\xa0", " ").replace("&nbsp;", " ")
+        return re.sub(r"\s+", " ", text).strip()
+
+    def clean_summary(self, summary: Optional[str], title: Optional[str] = "") -> str:
+        s = self.clean_text(summary)
+        t = self.clean_text(title)
+        if not s:
+            return ""
+        if not t:
+            return s
+        t_clean = re.sub(r"[^a-zA-Z0-9]", "", t.lower())
+        s_clean = re.sub(r"[^a-zA-Z0-9]", "", s.lower())
+        if s_clean == t_clean:
+            return ""
+        if s_clean.startswith(t_clean) and (len(s_clean) - len(t_clean) < 40):
+            return ""
+        if t_clean.startswith(s_clean) and (len(t_clean) - len(s_clean) < 40):
+            return ""
+        return s
+
+    def parse_date(self, value: Any) -> Optional[datetime]:
+        if not value:
+            return None
+        try:
+            val = self.clean_text(str(value))
+            val = re.sub(r"(GlobeNewswire|PR Newswire|Business Wire|Newsfile).*$", "", val, flags=re.I).strip()
+            tzinfos = {
+                "ET": -18000,
+                "EDT": -14400,
+                "EST": -18000,
+                "CST": -21600,
+                "CDT": -18000,
+                "GMT": 0,
+                "BST": 3600,
+                "UTC": 0,
+            }
+            dt = date_parser.parse(val, tzinfos=tzinfos, fuzzy=True)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(timezone.utc)
+        except Exception:
+            return None
+
+    def is_recent(self, dt: Optional[datetime]) -> bool:
+        if not dt:
+            return True
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=self.hours_limit)
+        return dt >= cutoff
+
+    def is_pdf(self, url: Optional[str]) -> bool:
+        """Drop PDF links immediately to prevent slow download latency."""
+        if not url:
+            return False
+        clean_url = str(url).lower().split("?")[0].split("#")[0]
+        return clean_url.endswith(".pdf")
+
+    # ========================================================
+    # METHOD 1: OFFICIAL WEBSITE HTML SCRAPER
+    # ========================================================
+    def scrape_html(self) -> List[Dict[str, Any]]:
+        """Extracts press releases and headlines directly from NuCana news page."""
+        articles = []
+        try:
+            resp = self.session.get(self.NEWS_URL, timeout=12)
+            if resp.status_code != 200:
+                logger.warning(f"Official website returned HTTP {resp.status_code}")
+                return articles
+
+            soup = BeautifulSoup(resp.text, "html.parser")
+            seen_urls = set()
+
+            # Targets news modules, press release lists, articles, and cards
+            containers = soup.select(
+                ".news-item, .press-release, .article, .media-item, "
+                ".view-news-releases .views-row, tr, li, article, .item"
+            )
+
+            for item in containers:
+                link = item.find("a", href=True)
+                if not link:
+                    continue
+
+                raw_href = link.get("href", "").strip()
+                if not raw_href:
+                    continue
+
+                full_url = urljoin(self.BASE_URL, raw_href)
+
+                # Skip PDF links
+                if self.is_pdf(full_url):
+                    continue
+
+                title = self.clean_text(link.get_text(strip=True))
+                if not title or len(title) < 15 or full_url in seen_urls:
+                    continue
+
+                if any(nav in raw_href.lower() for nav in ["#", "javascript:", "contact", "privacy", "terms", "careers", "pipeline"]):
+                    continue
+
+                # Locate date elements inside or adjacent to container
+                date_el = (
+                    item.find("time")
+                    or item.find(class_=lambda c: c and any(k in str(c).lower() for k in ["date", "time", "day", "meta"]))
+                    or item.find("span")
+                )
+                date_str = date_el.get_text(strip=True) if date_el else ""
+
+                if date_str and not re.search(r"\d{4}", date_str):
+                    date_str = ""
+
+                dt = self.parse_date(date_str)
+                pub_date_iso = dt.isoformat() if dt else datetime.now(timezone.utc).isoformat()
+
+                img_el = item.find("img", src=True)
+                img_url = self.clean_image_url(urljoin(self.BASE_URL, img_el.get("src", ""))) if img_el else self.DEFAULT_IMAGE
+
+                seen_urls.add(full_url)
+                articles.append({
+                    "url": full_url,
+                    "title": title,
+                    "summary": f"{self.SITE_NAME}: {title}",
+                    "image_url": img_url,
+                    "date": pub_date_iso,
+                    "source": self.SITE_NAME,
+                    "language": "en",
+                    "scraped_at": datetime.now(timezone.utc).isoformat(),
+                    "_dt": dt or datetime.min.replace(tzinfo=timezone.utc),
+                })
+        except Exception as e:
+            logger.debug(f"Official website HTML scrape error: {e}")
+
+        logger.info(f"Website HTML extracted {len(articles)} items.")
+        return articles
+
+    # ========================================================
+    # METHOD 2: RSS FEEDS (Yahoo Finance & Google News)
+    # ========================================================
+    def scrape_rss(self) -> List[Dict[str, Any]]:
+        """Scrapes RSS news feeds for NuCana (NCNA) ticker coverage."""
+        if not feedparser:
+            logger.warning("feedparser not installed. Skipping RSS scraper.")
+            return []
+
+        articles = []
+        for feed_url in self.RSS_URLS:
+            try:
+                feed = feedparser.parse(feed_url)
+                for entry in feed.entries:
+                    title = self.clean_text(getattr(entry, "title", ""))
+                    link = getattr(entry, "link", "").strip()
+
+                    if not title or not link:
+                        continue
+
+                    # Filter out PDFs
+                    if self.is_pdf(link):
+                        continue
+
+                    lower_title = title.lower()
+                    if not any(k in lower_title for k in ["nucana", "ncna"]):
+                        continue
+
+                    title_clean = re.sub(r"\s*-\s*[^-]+$", "", title).strip() or title
+                    pub_date = (
+                        getattr(entry, "published", None)
+                        or getattr(entry, "pubDate", None)
+                        or getattr(entry, "updated", None)
+                    )
+                    dt = self.parse_date(pub_date)
+                    pub_date_iso = dt.isoformat() if dt else datetime.now(timezone.utc).isoformat()
+
+                    raw_summary = getattr(entry, "summary", "") or getattr(entry, "description", "")
+                    clean_summary = self.clean_text(BeautifulSoup(raw_summary, "html.parser").get_text()) if raw_summary else title_clean
+
+                    source_name = self.TICKER
+                    if hasattr(entry, "source") and isinstance(entry.source, dict) and entry.source.get("title"):
+                        source_name = self.clean_text(entry.source["title"])
+                    elif "yahoo" in feed_url:
+                        source_name = "Yahoo Finance"
+                    elif "google" in feed_url:
+                        source_name = "Google News"
+
+                    articles.append({
+                        "url": link,
+                        "title": title_clean,
+                        "summary": clean_summary,
+                        "image_url": self.DEFAULT_IMAGE,
+                        "date": pub_date_iso,
+                        "source": source_name,
+                        "language": "en",
+                        "scraped_at": datetime.now(timezone.utc).isoformat(),
+                        "_dt": dt or datetime.min.replace(tzinfo=timezone.utc),
+                    })
+            except Exception as e:
+                logger.error(f"Error fetching RSS {feed_url}: {e}")
+
+        logger.info(f"RSS feeds extracted {len(articles)} items.")
+        return articles
+
+    # ========================================================
+    # METHOD 3: PLAYWRIGHT HEADLESS FALLBACK
+    # ========================================================
+    def scrape_playwright(self) -> List[Dict[str, Any]]:
+        """Headless browser fallback for JavaScript-rendered announcements."""
+        if not sync_playwright:
+            logger.warning("Playwright not installed. Skipping browser scraper.")
+            return []
+
+        articles = []
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                page = browser.new_page(user_agent=self.headers["User-Agent"])
+                page.goto(self.NEWS_URL, timeout=15000, wait_until="domcontentloaded")
+                page.wait_for_timeout(2000)
+
+                soup = BeautifulSoup(page.content(), "html.parser")
+                for link in soup.select("a[href]"):
+                    href = link.get("href", "").strip()
+                    full_url = urljoin(self.BASE_URL, href)
+
+                    if self.is_pdf(full_url):
+                        continue
+
+                    title = self.clean_text(link.get_text(strip=True))
+                    if title and len(title) > 15 and any(k in href.lower() for k in ["news", "release", "press"]):
+                        articles.append({
+                            "url": full_url,
+                            "title": title,
+                            "summary": f"{self.SITE_NAME}: {title}",
+                            "image_url": self.DEFAULT_IMAGE,
+                            "date": datetime.now(timezone.utc).isoformat(),
+                            "source": self.SITE_NAME,
+                            "language": "en",
+                            "scraped_at": datetime.now(timezone.utc).isoformat(),
+                            "_dt": datetime.now(timezone.utc),
+                        })
+                browser.close()
+        except Exception as e:
+            logger.debug(f"Playwright fallback: {e}")
+
+        return articles
+
+    # ========================================================
+    # MAIN PIPELINE
+    # ========================================================
+    def scrape_headlines(self) -> List[Dict[str, Any]]:
+        raw_candidates = []
+
+        # 1. HTML Scrape
+        logger.info("Attempting Technique 1: Official Website HTML...")
+        try:
+            html_articles = self.scrape_html()
+            if html_articles:
+                raw_candidates.extend(html_articles)
+        except Exception as e:
+            logger.error(f"Technique 1 (HTML) failed: {e}")
+
+        # 2. RSS Scrape
+        logger.info("Attempting Technique 2: RSS Feeds...")
+        try:
+            rss_articles = self.scrape_rss()
+            if rss_articles:
+                raw_candidates.extend(rss_articles)
+        except Exception as e:
+            logger.error(f"Technique 2 (RSS) failed: {e}")
+
+        # 3. Playwright Fallback
+        if not raw_candidates:
+            logger.info("Techniques 1 & 2 yielded 0 articles. Falling back to Technique 3: Playwright...")
+            try:
+                browser_articles = self.scrape_playwright()
+                if browser_articles:
+                    raw_candidates.extend(browser_articles)
+            except Exception as e:
+                logger.error(f"Technique 3 (Playwright) failed: {e}")
+
+        # Deduplicate
+        seen_urls = set()
+        seen_titles = set()
+        unique_articles = []
+
+        for art in raw_candidates:
+            url_key = art.get("url", "").strip().lower()
+            title_key = re.sub(r"[^a-zA-Z0-9]", "", art.get("title", "").lower())
+
+            if not url_key or url_key in seen_urls:
+                continue
+            if not title_key or title_key in seen_titles:
+                continue
+
+            seen_urls.add(url_key)
+            seen_titles.add(title_key)
+            unique_articles.append(art)
+
+        # Sort newest first
+        unique_articles.sort(
+            key=lambda x: x.get("_dt", datetime.min.replace(tzinfo=timezone.utc)),
+            reverse=True,
+        )
+
+        # 30-day priority window with graceful fallback
+        filtered = [a for a in unique_articles if self.is_recent(a.get("_dt"))]
+        target_count = min(10, self.max_articles)
+        if len(filtered) < target_count:
+            seen_u = {a["url"] for a in filtered}
+            for a in unique_articles:
+                if a["url"] not in seen_u:
+                    filtered.append(a)
+                    seen_u.add(a["url"])
+                    if len(filtered) >= target_count:
+                        break
+        final_list = filtered
+
+        # Standard 8-field schema formatting
+        output = []
+        for a in final_list[: self.max_articles]:
+            cleaned_record = {
+                "url": a["url"],
+                "title": a["title"],
+                "summary": a.get("summary") or a["title"],
+                "image_url": self.clean_image_url(a.get("image_url")),
+                "date": a.get("date") or datetime.now(timezone.utc).isoformat(),
+                "source": a.get("source") or self.TICKER,
+                "language": a.get("language") or "en",
+                "scraped_at": a.get("scraped_at") or datetime.now(timezone.utc).isoformat(),
+            }
+            output.append(cleaned_record)
+
+        logger.info(f"Total verified headlines scraped for {self.TICKER}: {len(output)}")
+        return output
+
+
+if __name__ == "__main__":
+    scraper = NCNAScraper(hours_limit=720, max_articles=10)
+    results = scraper.scrape_headlines()
+
+    print(f"\n==================== TOTAL ARTICLES SCRAPED: {len(results)} ====================")
+    for i, article in enumerate(results, 1):
+        print(f"\n[{i}]")
+        print("URL        :", article.get("url", ""))
+        print("TITLE      :", article.get("title", ""))
+        print("SUMMARY    :", article.get("summary", ""))
+        print("IMAGE_URL  :", article.get("image_url", ""))
+        print("DATE       :", article.get("date", ""))
+        print("SOURCE     :", article.get("source", ""))
+        print("LANGUAGE   :", article.get("language", ""))
+        print("SCRAPED_AT :", article.get("scraped_at", ""))

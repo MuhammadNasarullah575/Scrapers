@@ -1,0 +1,50 @@
+Yeh sample scrapper hai (Reference_Scrapper.py), isko as a reference laity howy tum ny scrapper bnana hai:
+
+1) Main Engine (scrape_headlines): Har scraper ke paas standard `scrape_headlines(self) -> List[Dict[str, Any]]` engine must hona chahiye jo:
+   - Technique 1: Official Website HTML (`self.scrape_html()`) [First Priority]
+   - Technique 2: Playwright Headless Browser fallback (`self.scrape_playwright()`) [For dynamic JavaScript pages]
+   - SAKHT HIDAYAT (NO GOOGLE NEWS / NO RSS): Sara data 100% company ki official website (BASE_URL) se aana chahiye. Google News, Yahoo RSS ya kisi external aggregator ka istemal qatai mana hai. Agar official website se 0 news milein to empty list [] return karni hai, kabhi bhi Google News par fallback nahi karna!
+   - Deduplication by URL & normalized title.
+   - Date Filter: 1-month limit remove kar di gayi hai, sara available news/data scrap hona chahiye.
+   - Enforce exact 8 schema fields: ['url', 'title', 'summary', 'image_url', 'date', 'source', 'language', 'scraped_at']
+
+2) 2-Phase Deep Scraping (Accurate URL, Title & Content):
+   - Phase 1 (Listing Page): Target news URL ko open kar ke press release / news links ko accurately extract karo. PDF links (.pdf), navigation links ("Skip to main", "Cookies", "Privacy", "Contact", "Terms", etc.) ko filter out karo.
+   - Phase 2 (Article Detail Page): Har news release ke direct link par ja kar uski actual body / lead paragraphs (quotes, financial results, details) ko extract karo taake real summary miley. Koi fake boilerplate filler na ho.
+   - Exact URL: Article ka direct URL hona chahiye jo click karne par seedha usi news article ko open kare.
+   - Exact Title: Us article ka actual original title hona chahiye.
+
+3) Accurate Publish Date:
+   - Publish Date har sorat correct honi chahiye. Article ke meta tags (`article:published_time`), JSON-LD (`datePublished`), `<time>` tags, ya text me mojood genuine date se extract karo.
+   - Agar kisi article ki publish date na ho to `None` likh do. Kisi bhi sorat aaj ki date default nahi karni.
+
+4) Maximum/Minimum Word Count:
+   - content kam az kam 250 words ki honi chahiye (genuine article content ko prioritize karty howy).
+
+5) PDF skip nahi karna
+
+6) Terminal Print Only: Terminal mein clean print output do:
+   [idx] Headline:
+     Title     : <title>
+     URL       : <url>
+     content   : <content>
+     Image URL : <image_url>
+     Date      : <date>
+     Source    : <source>
+     Language  : <language>
+     Scraped At: <scraped_at>
+   CSV file mein save karny ki zaroorat nahi hai.
+
+7) 100% Work with Zero Errors: Scraper bina kisi error ya crash ke chale.
+8) Fast Playwright Stealth (Fallback): Agar page heavy JavaScript dynamic ho toh Playwright Stealth use karo:
+   - Syntax: from playwright_stealth import Stealth -> Stealth().apply_stealth_sync(page)
+   - Timeout: wait_until="domcontentloaded" use karo (kabhi bhi "networkidle" use na karo kyun k wo hang karta hai).
+9) Windows Safe UTF-8: Windows console par charmap/cp1252 crash se bachne ke liye sys.stdout.reconfigure(encoding="utf-8", errors="replace") lazmi shamil karo.
+10) File Name is format mein ho Ticker_scraper.py
+11) Jin Tickers k sath URL given hain unky Scrapers bnany baqi skip kar dainy hain.
+12) Parallel & Fast execution: Parallel generation and parallel testing maintain rakhna hai.
+13) Unlimited Articles (No Limit): Kisi bhi scraper par article count ki limit (maslan 10 articles) nahi lagani. Page par jitne bhi articles available hon (chahay 10 hon, 50 hon ya 100 hon), sab scrap hone chahiye.
+14) Scraper Entry Point: Har scraper file ke `if __name__ == '__main__':` mein usi company ka apna `BASE_URL` call hona chahiye (`scraper = CompanyNewsScraper()`). Kisi dusri company ka hardcoded URL pass nahi karna.
+15) New Scraper bnaty howy pichly scrapers bilkul bi delete nahi karny
+16) Agar official website sy scraping karny mein mushkil aa rahi hai to sitemap sy help lay sakty. sitemap sy publish date, url, title easily scrap ho jata
+17) jo html files tumhain share ki gai wo just website ka strucute understand karny k liye di gai, scrapers ko in par dependent ni bnana, scraping live honi chahiye

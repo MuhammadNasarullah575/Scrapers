@@ -1,0 +1,6 @@
+Ab mein ny scrapers Excel file ko update kar diya 
+New tickers and links add kiye
+Jis ticker k sath link bi diya gya uska scraper bnana hai, Agar Ticker given hai but link available ni hai to us ko skip kar do 
+R scraper reference file r prompt ko strictly follow karty howy bnana hai
+
+Fast and accurate formula yaad rakhna, Jo Kaam Parallel mein ho saky parallel mein karna

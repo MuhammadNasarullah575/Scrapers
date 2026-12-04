@@ -1,0 +1,551 @@
+[
+  {
+    "ticker": "SY",
+    "file": "SY_scraper.py",
+    "count": 5,
+    "status": "SUCCESS",
+    "elapsed": 6.2,
+    "title": "So-Young Reports Unaudited Second Quarter 2026 Financial Results",
+    "error": ""
+  },
+  {
+    "ticker": "SZKMY",
+    "file": "SZKMY_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 24.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TAJIF",
+    "file": "TAJIF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 24.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TAOFF",
+    "file": "TAOFF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 24.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "SZKMF",
+    "file": "SZKMF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 24.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "SYRS",
+    "file": "SYRS_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 25.0,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TANH",
+    "file": "TANH_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 25.0,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "SYANY",
+    "file": "SYANY_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 25.2,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TBNGY",
+    "file": "TBNGY_scraper.py",
+    "count": 10,
+    "status": "SUCCESS",
+    "elapsed": 13.1,
+    "title": "Ptba Siapkan Rencana Produksi Batu Bara 2027 Perkuat Pasokan Dan Kepastian",
+    "error": ""
+  },
+  {
+    "ticker": "TARSF",
+    "file": "TARSF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 20.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TAOIF",
+    "file": "TAOIF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 38.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TASEF",
+    "file": "TASEF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 24.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TAOP",
+    "file": "TAOP_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 25.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TBVPF",
+    "file": "TBVPF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 24.8,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TAVHY",
+    "file": "TAVHY_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 25.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TBVPY",
+    "file": "TBVPY_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 12.4,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TBXXF",
+    "file": "TBXXF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 22.7,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TCGX",
+    "file": "TCGX_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 18.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TCLHF",
+    "file": "TCLHF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 19.6,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TCBI",
+    "file": "TCBI_scraper.py",
+    "count": 1,
+    "status": "SUCCESS",
+    "elapsed": 20.3,
+    "title": "Press Releases",
+    "error": ""
+  },
+  {
+    "ticker": "TCBIO",
+    "file": "TCBIO_scraper.py",
+    "count": 1,
+    "status": "SUCCESS",
+    "elapsed": 25.3,
+    "title": "Press Releases",
+    "error": ""
+  },
+  {
+    "ticker": "TCI",
+    "file": "TCI_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 27.6,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TCVNF",
+    "file": "TCVNF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 8.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TDHOY",
+    "file": "TDHOY_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 14.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TC",
+    "file": "TC_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 15.2,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TDRK",
+    "file": "TDRK_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 7.4,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TDF",
+    "file": "TDF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 16.2,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TDS",
+    "file": "TDS_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 20.5,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TEI",
+    "file": "TEI_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 15.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TELFY",
+    "file": "TELFY_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 3.9,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TARA",
+    "file": "TARA_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 80.4,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TELYF",
+    "file": "TELYF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 3.6,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TEN",
+    "file": "TEN_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 4.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TERS",
+    "file": "TERS_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 3.8,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TETAA",
+    "file": "TETAA_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 3.4,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TFII",
+    "file": "TFII_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 3.6,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TCOM",
+    "file": "TCOM_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 74.6,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TELO",
+    "file": "TELO_scraper.py",
+    "count": 2,
+    "status": "SUCCESS",
+    "elapsed": 23.2,
+    "title": "News Release - Telomir Pharmaceuticals, Inc. (TELO)",
+    "error": ""
+  },
+  {
+    "ticker": "TCRX",
+    "file": "TCRX_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 77.5,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TFSL",
+    "file": "TFSL_scraper.py",
+    "count": 8,
+    "status": "SUCCESS",
+    "elapsed": 23.1,
+    "title": "TFS Financial Corporation Declares Dividend",
+    "error": ""
+  },
+  {
+    "ticker": "TFX",
+    "file": "TFX_scraper.py",
+    "count": 10,
+    "status": "SUCCESS",
+    "elapsed": 22.2,
+    "title": "Archive",
+    "error": ""
+  },
+  {
+    "ticker": "TGE",
+    "file": "TGE_scraper.py",
+    "count": 3,
+    "status": "SUCCESS",
+    "elapsed": 22.0,
+    "title": "TGE's L'Officiel Coffee Successful Opening in Macao SAR; and L'Officiel's Singapore and Taiwan Expansion",
+    "error": ""
+  },
+  {
+    "ticker": "TGSNF",
+    "file": "TGSNF_scraper.py",
+    "count": 1,
+    "status": "SUCCESS",
+    "elapsed": 8.8,
+    "title": "Press Releases",
+    "error": ""
+  },
+  {
+    "ticker": "TGNMF",
+    "file": "TGNMF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 29.8,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TGIC",
+    "file": "TGIC_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 33.2,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TECX",
+    "file": "TECX_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 106.7,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TDUP",
+    "file": "TDUP_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 107.5,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TDTH",
+    "file": "TDTH_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 108.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TELA",
+    "file": "TELA_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 94.4,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TITMF",
+    "file": "TITMF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 33.7,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TGNT",
+    "file": "TGNT_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 46.3,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TKPHF",
+    "file": "TKPHF_scraper.py",
+    "count": 1,
+    "status": "SUCCESS",
+    "elapsed": 17.0,
+    "title": "Corporate Materials and Profile",
+    "error": ""
+  },
+  {
+    "ticker": "TNIEF",
+    "file": "TNIEF_scraper.py",
+    "count": 10,
+    "status": "SUCCESS",
+    "elapsed": 6.0,
+    "title": "Ganz in echt! Bluey zieht auf der Toniebox ein: tonies\u00ae pr\u00e4sentiert die allererste Bluey-Kollektion",
+    "error": ""
+  },
+  {
+    "ticker": "TNET",
+    "file": "TNET_scraper.py",
+    "count": 8,
+    "status": "SUCCESS",
+    "elapsed": 17.3,
+    "title": "TriNet Launches 'What You Really Need From HR' Campaign, Redefining the Role of HR for Small and Medium-Size Businesses",
+    "error": ""
+  },
+  {
+    "ticker": "TNEYF",
+    "file": "TNEYF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 18.3,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TPET",
+    "file": "TPET_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 17.7,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TNREF",
+    "file": "TNREF_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 18.1,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TNC",
+    "file": "TNC_scraper.py",
+    "count": 10,
+    "status": "SUCCESS",
+    "elapsed": 33.3,
+    "title": "Events & Presentations",
+    "error": ""
+  },
+  {
+    "ticker": "TNEN",
+    "file": "TNEN_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 20.2,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TPTW",
+    "file": "TPTW_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 13.3,
+    "title": "",
+    "error": ""
+  },
+  {
+    "ticker": "TNGX",
+    "file": "TNGX_scraper.py",
+    "count": 0,
+    "status": "0_ARTICLES",
+    "elapsed": 32.6,
+    "title": "",
+    "error": ""
+  }
+]

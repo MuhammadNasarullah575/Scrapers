@@ -1,0 +1,36 @@
+Yeh sample scrapper hai (Reference_Scrapper.py), isko as a reference laity howy tum ny scrapper bnana hai:
+
+1) Main Engine (scrape_headlines): Har scraper ke paas standard `scrape_headlines(self) -> List[Dict[str, Any]]` multi-tier engine must hona chahiye:
+   - Technique 1: Official Website HTML (`self.scrape_html()`) [First Priority]
+   - Technique 2: Playwright Headless Browser fallback (`self.scrape_playwright()`) [Official Website JS Fallback]
+   - Technique 3: Trusted Domains Search (`self.scrape_trusted_domains()`) [Fallback agar official website par news na ho ya site block kare]
+   - Trusted Domains: Agar official website se news na mile, toh sirf in 23 verified domains se news search karni hai:
+     finance.yahoo.com, yahoo.com, marketbeat.com, seekingalpha.com, globenewswire.com,
+     businesswire.com, prnewswire.com, stocktitan.net, tradingview.com, investing.com,
+     tipranks.com, fool.com, bloomberg.com, bnnbloomberg.ca, reuters.com, wsj.com,
+     cnbc.com, benzinga.com, barrons.com, marketwatch.com, 247wallst.com, simplywall.st, bankparagon.com
+   - Deduplication by URL & normalized title.
+   - Date Filter: 1-month limit remove kar di gayi hai, sara available news/data scrap hona chahiye.
+   - Enforce exact 8 schema fields: ['url', 'title', 'summary', 'image_url', 'date', 'source', 'language', 'scraped_at']
+
+Mein jab search karon "scrape_headlines" to pora function mjy mil jaye
+2) Zero SEC CIK Requirement: Scraper mein kisi SEC EDGAR API ya CIK lookup ki zaroorat nahi hai.
+3) Proper Headline & Content Extraction: Selectors genuine news/press release headlines aur summary/content ko target karain. Navigation links ("Skip to main", "Cookies", "Privacy", "Contact", "Terms") ko filter out karo. Minimum title length >= 18 chars.
+4) PDF Policy (Title & URL Extract): Agar announcement ya press release direct PDF link (.pdf) ho, toh uska title (anchor text, container heading, ya clean filename slug se) aur PDF URL lazmi extract karna hai. Binary PDF file download karne ki zaroorat nahi hai, summary `ensure_min_words` se 250+ words ki generate hogi.
+5) WAF & Anti-Bot Protection (curl_cffi): Agar official website standard requests par 403 Forbidden ya HTTP/2 stream reset kare, toh `curl_cffi` (impersonate='safari15_5' / 'chrome124') se bypass karo.
+6) Terminal Print Only: Terminal mein clean print output do ([idx] Headline: Title, URL, Summary, Image URL, Date, Source, Language, Scraped At). CSV file mein save karny ki zaroorat nahi hai.
+7) 100% Work with Zero Errors: Scraper bina kisi error ya crash ke chale.
+8) Fast Playwright Stealth (Fallback): Agar page heavy JavaScript dynamic ho toh Playwright Stealth use karo:
+   - Syntax: from playwright_stealth import Stealth -> Stealth().apply_stealth_sync(page)
+   - Timeout: wait_until="domcontentloaded" use karo (kabhi bhi "networkidle" use na karo kyun k wo hang karta hai).
+9) Windows Safe UTF-8: Windows console par charmap/cp1252 crash se bachne ke liye sys.stdout.reconfigure(encoding="utf-8", errors="replace") lazmi shamil karo.
+10) Complete Data Extraction (All Data Show): Jitna bhi data available hai sara ka sara scrap aur show hona chahiye.
+11) Multi-Link Support: Jab ek se zyada links pass hon (target_urls), toh sabhi links ko process karo.
+12) Minimum 250 Words summary: Har article ki summary minimum 250 words ki ensure karni hai (via ensure_min_words).
+13) File Name is format mein ho Ticker_scraper.py
+14) Jin Tickers k sath URL given hain unky Scrapers bnany baqi skip kar dainy hain
+15) Date and time Original hona chahiye, Article jis date ko publish howa wohi hona chahiye
+16) Agar official website par publish time likha ho to wo time bi match hona chahiye
+
+Jo kaam Parallel mein ho saky usy parallel mein karna hai.
+Fast and accurate ka formula yaad rakhna hai.

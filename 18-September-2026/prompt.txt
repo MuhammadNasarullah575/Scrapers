@@ -1,0 +1,11 @@
+Yeh sample scrapper hai isko as a reference laity howy tum ny scrapper bnana hai
+1)Full koshish karo k data RSS Feed sy scrap na ho Page sy scrap ho First priority page sy scrap karny ko do 
+2) Scrapper Headline ka code lazmi hona chahiye
+3) Jahan par PDF load hota ho usy null kar daina time ziyada lagta
+4) Terminal mein hi bus scrap kary csv mein save karny ki zaroorat ni hai
+5) 100% scrapper work kary with zero error
+
+Following Wesite link hai
+
+
+Jab mein more than one link send karon to all links sy scrap kiya karo

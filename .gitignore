@@ -1,0 +1,9 @@
+# Virtual environment
+venv/
+
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+
+# Sensitive credentials
+Scraper_Status_Report/Proton VPN credentials.txt
